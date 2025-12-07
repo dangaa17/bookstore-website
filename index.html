@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookstore Reservation App</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+   
+    <nav class="navbar">
+        <div class="logo">BookReserve</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#books">Books</a></li>
+            <li><a href="#reservation">Reservation</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">&#9776;</div>
+    </nav>
+
+    
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Online Bookstore Reservation System</h1>
+            <p>Rezervo librin tënd të preferuar online, shpejt dhe lehtë.</p>
+            <button class="btn" id="reserve-now-btn">Rezervo Tani</button>
+        </div>
+    </header>
+
+    
+    <section class="category-section" id="books">
+        <h2>Book Categories</h2>
+        <div class="categories">
+            <div class="card" data-category="Fiction">Fiction</div>
+            <div class="card" data-category="Technology">Technology</div>
+            <div class="card" data-category="Science">Science</div>
+            <div class="card" data-category="Romance">Romance</div>
+            <div class="card" data-category="Business">Business</div>
+        </div>
+    </section>
+
+    
+    <section class="book-section">
+        <h2>Popular Books</h2>
+        <div class="book-list">
+            <a href="book.html?id=1" class="book-card" data-category="Fiction">
+                <img src="/assets/alchemist.jpg" alt="Book 1">
+                <h3>The Alchemist – Paulo Coelho</h3>
+                <button>Rezervo</button>
+            </a>
+            <a href="book.html?id=2" class="book-card" data-category="Romance">
+                <img src="/assets/hk (1).jpg" alt="Book 2">
+                <h3>Sapiens: A Brief History of Humankind</h3>
+                <button>Rezervo</button>
+            </a>
+            <a href="book.html?id=3" class="book-card" data-category="Science">
+                <img src="/assets/atomic.jpg" alt="Book 3">
+                <h3>Atomic Habits – James Clear</h3>
+                <button>Rezervo</button>
+            </a>
+            <a href="book.html?id=4" class="book-card" data-category="Business">
+                <img src="/assets/mockingbird (1).jpg" alt="Book 4">
+                <h3>To Kill a Mockingbird – Harper Lee</h3>
+                <button>Rezervo</button>
+            </a>
+            <a href="book.html?id=5" class="book-card" data-category="Romance">
+                <img src="/assets/george (1).jpg" alt="Book 5">
+                <h3>1984 – George Orwell</h3>
+                <button>Rezervo</button>
+            </a>
+            <a href="book.html?id=6" class="book-card" data-category="Technology">
+                <img src="/assets/the lean (1).jpg" alt="Book 6">
+                <h3>The Lean Startup – Eric Ries</h3>
+                <button>Rezervo</button>
+            </a>
+        </div>
+    </section>
+
+    <!-- RESERVATION FORM -->
+    <section class="reservation-section" id="reservation">
+        <h2>Reserve Your Book</h2>
+        <form>
+            <label for="name">Emri:</label>
+            <input type="text" id="name" placeholder="Shkruaj emrin tënd" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Shkruaj emailin tënd" required>
+
+            <label for="book">Zgjedh Librin:</label>
+            <input type="text" id="book" placeholder="Emri i librit" required>
+
+            <button type="submit">Rezervo</button>
+        </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: info@bookreserve.com</p>
+        <p>Phone: +383 49 235 942</p>
+        <p>Address: Prishtina, Kosovo</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2025 BookReserve. All Rights Reserved.
+    </footer>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+    <script>
+        // Hamburger menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                document.getElementById(targetId).scrollIntoView({behavior: 'smooth'});
+                
+                // Close hamburger menu on mobile
+                navLinks.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>
